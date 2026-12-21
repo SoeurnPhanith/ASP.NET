@@ -1,0 +1,212 @@
+﻿@model Product_Management_ADO.Models.Products
+
+@{
+    ViewBag.Title = "Create Product";
+}
+<style>
+    /* ==============================
+       CREATE PRODUCT PAGE
+    ============================== */
+
+    .create-container {
+        max-width: 1000px;
+        margin: 35px auto;
+        padding: 0 20px;
+        color: #263746;
+    }
+
+    /* Header */
+
+    .create-header {
+        margin-bottom: 25px;
+    }
+
+    .create-header h2 {
+        margin: 0;
+        color: #032f44;
+        font-size: 25px;
+        font-weight: 700;
+    }
+
+    .create-header p {
+        margin: 8px 0 0;
+        color: #8995a1;
+        font-size: 14px;
+    }
+
+    /* Form Card */
+
+    .create-card {
+        background-color: #ffffff;
+        border: 1px solid #e9eef2;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Form Fields */
+
+    .field-group {
+        margin-bottom: 22px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        color: #34495e;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .create-card .form-control {
+        width: 100%;
+        height: 44px;
+        padding: 10px 13px;
+        border: 1px solid #dce3e9;
+        border-radius: 7px;
+        background-color: #ffffff;
+        color: #263746;
+        font-size: 13px;
+        box-shadow: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .create-card .form-control:focus {
+        border-color: #075b78;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(7, 91, 120, 0.10);
+    }
+
+    .create-card .form-control::placeholder {
+        color: #aab4bd;
+    }
+
+    /* Validation */
+
+    .field-validation-error {
+        display: block;
+        margin-top: 6px;
+        color: #dc3545;
+        font-size: 12px;
+    }
+
+    .validation-summary-errors {
+        margin-bottom: 20px;
+        padding: 12px 15px;
+        border: 1px solid #f5c6cb;
+        border-radius: 7px;
+        background-color: #fff5f5;
+        color: #c0392b;
+        font-size: 13px;
+    }
+
+    .input-validation-error {
+        border-color: #dc3545 !important;
+    }
+
+    /* Action Buttons */
+
+    .create-actions {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        padding-top: 20px;
+        margin-top: 5px;
+        border-top: 1px solid #edf0f4;
+    }
+
+    .create-actions .btn {
+        min-width: 120px;
+        padding: 11px 18px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    /* Cancel Button */
+
+    .btn-cancel {
+        background-color: #f1f4f6;
+        border: 1px solid #e1e6eb;
+        color: #52616d;
+    }
+
+    .btn-cancel:hover {
+        background-color: #e4e9ed;
+        color: #263746;
+    }
+
+    /* Save Button */
+
+    .btn-save {
+        background-color: #075b78;
+        border: 1px solid #075b78;
+        color: #ffffff;
+    }
+
+    .btn-save:hover {
+        background-color: #032f44;
+        border-color: #032f44;
+        color: #ffffff;
+    }
+</style>
+<div class="container-fluid create-container" >
+    <!--header-->
+    <header class="create-header">
+        <h2>Create new product</h2>
+        <p>Add a new product to your inventory</p>
+    </header>
+
+    <!--Form Card-->
+    <div class="create-card">
+        <!--Create HTML form who sent request to Controller Action-->
+        @using (Html.BeginForm("Create", "Product", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken() <!--create token for defend CSRF-->
+            @Html.ValidationSummary(true, "", new { @class = "text-danger"})
+            <div class="row">
+                <div class="col-md-12 field-group">
+                    @Html.LabelFor(m => m.ProductName, "Product Name", new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.ProductName, new {@class = "form-control", placeholder = "enter product name", maxlength = "100"})
+                    @Html.ValidationMessageFor(m => m.ProductName)
+                </div>
+                <div class="col-md-6 field-group" >
+                    @Html.LabelFor(m => m.Category, "Category", new { @class = "form-label" })
+                    @Html.DropDownListFor(m => m.Category, new List<SelectListItem>
+                          {
+                            new SelectListItem {Text = "Food & Beverage",Value = "Food & Beverage"},
+                            new SelectListItem {Text = "Electronics", Value = "Electronics"},
+                            new SelectListItem { Text = "Clothing", Value = "Clothing"},
+                            new SelectListItem {Text = "Household",Value = "Household"},
+                            new SelectListItem {Text = "Other",Value = "Other"}
+                          },
+                       new { @class = "form-control"}
+                    )
+                </div>  
+                <div class="col-md-6 field-group">
+                    @Html.LabelFor(m => m.Price, "Price", new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Price, new { @class = "form-control", type = "number", min = "0", step = "0.1", placeholder = "enter price"})
+                    @Html.ValidationMessageFor(m => m.Price)
+                </div>
+                <div class="col-md-6 field-group">
+                    @Html.LabelFor(m => m.Quantity, "Quantity", new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Quantity, new { @class = "form-control", type = "number", min = "0", placeholder = "enter quantity"})
+                    @Html.ValidationMessageFor(m => m.Quantity)
+                </div>
+                <div class="col-md-6 field-group">
+                    @Html.LabelFor(m => m.Description, "Description", new { @class = "form-label" })
+                    @Html.TextAreaFor(m => m.Description, new { @class = "form-control", maxlength = "500", placeholder = "Enter description" })
+                    @Html.ValidationMessageFor(m => m.Description)
+                </div>
+            </div>
+            <!--button-->
+            <div class="create-actions text-right">
+                <a href="@Url.Action("GetAllProduct", "Product")"class="btn btn-cancel">Cancel</a>
+                <button type="submit" class="btn btn-save">Save Product</button>
+            </div>
+        }
+    </div>
+</div>

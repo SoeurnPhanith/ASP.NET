@@ -1,0 +1,218 @@
+﻿@model Product_Management_ADO.Models.Products
+@{
+    ViewBag.Title = "Edit";
+}
+<style>
+    .edit-product-container {
+        max-width: 950px;
+        margin: 35px auto;
+        padding: 0 15px;
+    }
+
+    .edit-product-header {
+        margin-bottom: 25px;
+    }
+
+        .edit-product-header h2 {
+            color: #032F44;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .edit-product-header p {
+            color: #7b8794;
+            font-size: 14px;
+            margin: 0;
+        }
+
+    .edit-product-card {
+        background: #ffffff;
+        border: 1px solid #e5eaf0;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(3, 47, 68, 0.06);
+        overflow: hidden;
+    }
+
+    .edit-card-header {
+        background: #032F44;
+        color: #ffffff;
+        padding: 20px 25px;
+    }
+
+        .edit-card-header h4 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .edit-card-header p {
+            margin: 6px 0 0;
+            color: #c4d5df;
+            font-size: 13px;
+        }
+
+    .edit-card-body {
+        padding: 30px;
+    }
+
+    .edit-product-form .form-group {
+        margin-bottom: 22px;
+    }
+
+    .edit-product-form label {
+        color: #344054;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .edit-product-form .form-control {
+        height: 43px;
+        border: 1px solid #dce3ea;
+        border-radius: 6px;
+        box-shadow: none;
+        font-size: 14px;
+        color: #344054;
+        padding: 10px 12px;
+        transition: border-color 0.2s ease;
+    }
+
+    .edit-product-form textarea.form-control {
+        height: auto;
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .edit-product-form .form-control:focus {
+        border-color: #032F44;
+        box-shadow: 0 0 0 2px rgba(3, 47, 68, 0.08);
+    }
+
+    .edit-product-form .text-danger {
+        font-size: 12px;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .edit-product-id {
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 10px 13px;
+        color: #032F44;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    .edit-card-footer {
+        padding: 18px 30px;
+        background: #f8fafc;
+        border-top: 1px solid #e5eaf0;
+        text-align: right;
+    }
+
+    .btn-update-product {
+        background: #032F44;
+        border: 1px solid #032F44;
+        color: #ffffff;
+        padding: 10px 22px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-update-product:hover {
+            background: #064b68;
+            border-color: #064b68;
+            color: #ffffff;
+        }
+
+    .btn-cancel-edit {
+        background: #ffffff;
+        border: 1px solid #dce3ea;
+        color: #475467;
+        padding: 10px 22px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-right: 8px;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-cancel-edit:hover {
+            background: #f1f5f9;
+            color: #032F44;
+            text-decoration: none;
+        }
+
+    .edit-product-form .alert {
+        margin-bottom: 22px;
+    }
+</style>
+
+<div class="edit-product-container">
+    <div class=" edit-product-header">
+        <h2>Edit Product</h2>
+        <p>Update your product information.</p>
+
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.ErrorMessage
+            </div>
+        }
+
+        @using (Html.BeginForm("Edit", "Product", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken();
+            @Html.HiddenFor(model => model.ProductId);
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.ProductName, "Product Name")
+                @Html.TextBoxFor(model => model.ProductName, new { @class = "form-control", placeholder = "enter product name" })
+                @Html.ValidationMessageFor(model => model.ProductName, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Category, "Category");
+                @Html.DropDownListFor(model => model.Category, new SelectList(
+                  new[] { "Electronic", "Clothing", "Food", "Furniture", "Other" }),
+                    "Select Category",
+                new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Category,
+                "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Price, "Price")
+                @Html.TextBoxFor(model => model.Price,
+                new { @class = "form-control", type = "number", step = "0.01", placeholder = "Enter price" })
+                @Html.ValidationMessageFor(model => model.Price, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Quantity, "Quantity")
+                @Html.TextBoxFor(model => model.Quantity,
+                new { @class = "form-control", type = "number", placeholder = "Enter quantity" })
+                @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Description, "Description")
+                @Html.TextAreaFor(model => model.Description,
+                new { @class = "form-control", rows = "4", placeholder = "Enter description" })
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+            </div>
+            <button type="submit" class="btn btn-primary">
+                Update Product
+            </button>
+
+            <a href="@Url.Action("GetAllProduct", "Product")"
+               class="btn btn-default">
+                Cancel
+            </a>
+            </div>
+        }
+    </div>
+</div>
